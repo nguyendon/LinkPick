@@ -52,20 +52,8 @@ Run `./test.sh` for lint, type checks, and tests with temporary sample profiles.
 
 [MIT license](LICENSE)
 
-## Releases
+## Release signing
 
-Open [Actions → Release](https://github.com/nguyendon/LinkPick/actions/workflows/release.yml) and run the workflow on `main`.
+Release builds are signed and notarized manually using Xcode on the maintainer’s Mac. The local build scripts use ad hoc signing. Keep Apple credentials off GitHub.
 
-- **build** tests the universal app, creates an archive, mounts the DMG and checks its contents. No Apple key is required.
-- **verify** also signs the app with cloud-managed Developer ID, submits it to Apple and checks the stapled ticket and Gatekeeper assessment inside the DMG. Nothing is published.
-- **publish** runs the same checks and creates a GitHub release with the DMG and SHA-256 checksum. First bump both version fields in `Info.plist` on main. Existing version tags are rejected.
-
-### Maintainer setup
-
-Restrict the GitHub environment `release` to the `main` branch. Set its variable `APPLE_TEAM_ID` and add three environment secrets from a dedicated [App Store Connect team API key](https://developer.apple.com/help/app-store-connect/get-started/app-store-connect-api). The key must have permission for cloud-managed Developer ID signing and notarization. Team keys can affect all apps on the Apple team. Limit repository write access and review changes to release code before running it.
-
-- `ASC_KEY_ID` — key ID
-- `ASC_ISSUER_ID` — issuer UUID
-- `ASC_PRIVATE_KEY` — original multiline contents of the downloaded .p8 file
-
-Keep credentials outside the checkout. Use the environment secrets UI or pipe the file into `gh secret set ASC_PRIVATE_KEY --env release`. Run **verify** before the first **publish**.
+Use `./build.sh --universal` to prepare `dist/LinkPick.zip` with Hardened Runtime. After Developer ID signing and Apple notarization, staple the ticket to the app before packaging it. Verify the app inside the mounted DMG with `xcrun stapler validate` and `spctl --assess --type execute -vv` before publishing the DMG and checksum.
