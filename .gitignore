@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+dist/
+*.app/
+*.zip
+profiles.json
+Local State
+Preferences
+*.xcuserstate
+xcuserdata/
