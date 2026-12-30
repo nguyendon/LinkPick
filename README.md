@@ -2,6 +2,14 @@
 
 Choose which Google Chrome profile opens a link from Mail, Slack, Messages, or another Mac app. LinkPick lives in the menu bar and can remember your choice for each hostname.
 
+## Download
+
+[Download LinkPick for macOS](https://github.com/nguyendon/LinkPick/releases/download/v1.1/LinkPick-1.1.dmg) · [Release notes and checksums](https://github.com/nguyendon/LinkPick/releases/latest)
+
+Requires macOS 14 or later on Apple silicon or Intel and Google Chrome in Applications. Open the DMG, drag LinkPick into Applications, then launch it from there.
+
+Version 1.1 is ad hoc signed and has no Apple notarization. Gatekeeper may block the first launch. Review [Apple’s guidance](https://support.apple.com/en-us/102445) before deciding whether to open it.
+
 ## Install from source
 
 You need macOS 14 or later, Google Chrome in `/Applications`, and Xcode 16 or later with Swift 6 and the command-line tools configured.
@@ -37,6 +45,8 @@ Alternatively, run `./sync-profiles.sh` from the checkout to import names and di
 - LinkPick passes the full URL to Chrome as a launch argument. It has no analytics or remote service.
 
 ## Development
+
+Run `./build.sh --dmg` to package both architectures and generate a SHA-256 checksum in `dist/`.
 
 Run `./test.sh` for lint, type checks, and tests with temporary sample profiles. Add `--chrome` to launch headless Chrome with an isolated data directory. Keep personal profile files and screenshots with identifying details out of contributions.
 
