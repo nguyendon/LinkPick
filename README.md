@@ -4,7 +4,7 @@ Choose which Google Chrome profile opens a link from Mail, Slack, Messages, or a
 
 ## Download
 
-[Download LinkPick for macOS](https://github.com/nguyendon/LinkPick/releases/download/v1.1/LinkPick-1.1.dmg) · [Release notes and checksums](https://github.com/nguyendon/LinkPick/releases/latest)
+[Download the latest DMG and checksum](https://github.com/nguyendon/LinkPick/releases/latest)
 
 Requires macOS 14 or later on Apple silicon or Intel and Google Chrome in Applications. Open the DMG, drag LinkPick into Applications, then launch it from there.
 
@@ -51,3 +51,21 @@ Run `./build.sh --dmg` to package both architectures and generate a SHA-256 chec
 Run `./test.sh` for lint, type checks, and tests with temporary sample profiles. Add `--chrome` to launch headless Chrome with an isolated data directory. Keep personal profile files and screenshots with identifying details out of contributions.
 
 [MIT license](LICENSE)
+
+## Releases
+
+Open [Actions → Release](https://github.com/nguyendon/LinkPick/actions/workflows/release.yml) and run the workflow on `main`.
+
+- **build** tests the universal app, creates an archive, mounts the DMG and checks its contents. No Apple key is required.
+- **verify** also signs the app with cloud-managed Developer ID, submits it to Apple and checks the stapled ticket and Gatekeeper assessment inside the DMG. Nothing is published.
+- **publish** runs the same checks and creates a GitHub release with the DMG and SHA-256 checksum. First bump both version fields in `Info.plist` on main. Existing version tags are rejected.
+
+### Maintainer setup
+
+Restrict the GitHub environment `release` to the `main` branch. Set its variable `APPLE_TEAM_ID` and add three environment secrets from a dedicated [App Store Connect team API key](https://developer.apple.com/help/app-store-connect/get-started/app-store-connect-api). The key must have permission for cloud-managed Developer ID signing and notarization. Team keys can affect all apps on the Apple team. Limit repository write access and review changes to release code before running it.
+
+- `ASC_KEY_ID` — key ID
+- `ASC_ISSUER_ID` — issuer UUID
+- `ASC_PRIVATE_KEY` — original multiline contents of the downloaded .p8 file
+
+Keep credentials outside the checkout. Use the environment secrets UI or pipe the file into `gh secret set ASC_PRIVATE_KEY --env release`. Run **verify** before the first **publish**.

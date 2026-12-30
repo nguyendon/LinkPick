@@ -11,7 +11,7 @@ mkdir "$stage/LinkPick.iconset"
 xcrun swift packaging/Icon.swift "$stage/LinkPick.iconset"
 iconutil -c icns "$stage/LinkPick.iconset" -o "$app/Contents/Resources/LinkPick.icns"
 arches=("$(uname -m)")
-if [[ "${1:-}" == "--dmg" ]]; then
+if [[ "${1:-}" == "--dmg" || "${1:-}" == "--universal" ]]; then
     arches=(arm64 x86_64)
 fi
 binaries=()
@@ -21,7 +21,7 @@ for arch in "${arches[@]}"; do
     binaries+=("$stage/LinkPick-$arch")
 done
 xcrun lipo -create "${binaries[@]}" -output "$app/Contents/MacOS/LinkPick"
-codesign -fs - "$app"
+codesign --options runtime -fs - "$app"
 codesign --verify --strict "$app"
 mkdir -p dist
 ditto -c -k --keepParent "$app" dist/LinkPick.zip

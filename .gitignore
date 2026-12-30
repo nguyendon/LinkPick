@@ -8,3 +8,7 @@ Local State
 Preferences
 *.xcuserstate
 xcuserdata/
+
+*.p8
+*.p12
+*.xcarchive/
