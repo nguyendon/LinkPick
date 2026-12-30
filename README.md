@@ -8,7 +8,7 @@ Choose which Google Chrome profile opens a link from Mail, Slack, Messages, or a
 
 Requires macOS 14 or later on Apple silicon or Intel and Google Chrome in Applications. Open the DMG, drag LinkPick into Applications, then launch it from there.
 
-Version 1.1 is ad hoc signed and has no Apple notarization. Gatekeeper may block the first launch. Review [Apple’s guidance](https://support.apple.com/en-us/102445) before deciding whether to open it.
+The app inside the DMG is signed with Developer ID and notarized by Apple. The notarization ticket is stapled to the app.
 
 ## Install from source
 
